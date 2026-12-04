@@ -112,25 +112,27 @@ Depuis la centrale domotique **CYD** (**Accueil → Maison → Bloc Salon**), l'
 * **Indicateur Saisonnier :** Icône automatique **Flocon bleu ❄️** (Hiver) ou **Soleil jaune ☀️** (Été) en haut à gauche du bandeau.
 * **Sélection Cumulative des Bâtiments × Filtres de Zone :**
   * Touchez une ou plusieurs des **6 icônes vectorielles** (*Palace*, *Detective*, *Resto*, *Shop*, *PetShop*, *Rue x6*) pour les cumuler.
-* **Combinez avec les filtres de la barre inférieure : Rdc (rez-de-chaussée uniquement), Etage (étages uniquement), Enseigne (Palace et Shop uniquement), Veille (Nuit profonde 5 min), ou Test (séquence dégressive de vérification matérielle : 100 % pendant 10 s → 50 % jusqu'à 1 min → 10 % jusqu'à 5 min → extinction + maintien veilleuse 5 % sur Z5).
+ * Combinez avec les filtres de la barre inférieure : Rdc (rez-de-chaussée uniquement), Etage (étages uniquement), Enseigne (Palace et Shop uniquement), Veille (Nuit profonde 5 min), ou Test (séquence dégressive de vérification matérielle : 100 % pendant 10 s → 50 % jusqu'à 1 min → 10 % jusqu'à 5 min → extinction + maintien veilleuse 5 % sur Z5).
 
 💻 6. Compilation PlatformIO & Flashage ESPTool (ChromeOS Linux)
 
-• Dossier projet : ~/C3_LightModular/ (source dans src/main_C3_LightModular.cpp).
-• Vitesse console série : 115200 bauds.
-• Commande de compilation + génération du binaire complet fusionné (à flasher à l'adresse 0x0) :
+* **Dossier projet : ~/C3_LightModular/ (source dans src/main_C3_LightModular.cpp).
+* **Vitesse console série : 115200 bauds.
+* **Commande de compilation + génération du binaire complet fusionné (à flasher à l'adresse 0x0) :
 bash cd ~/C3_LightModular && pio run && python3 -m esptool --chip esp32c3 merge_bin -o ~/merged_C3_LightModular_$(date +"%d%m_%H%M").bin --flash_mode dio --flash_size 4MB 0x0 .pio/build/esp32-c3-devkitm-1/bootloader.bin 0x8000 .pio/build/esp32-c3-devkitm-1/partitions.bin 0x10000 .pio/build/esp32-c3-devkitm-1/firmware.bin 
 
 🛠️ 7. État d'Avancement & Prochaines Étapes
 
-• Définition de l'architecture 3,3V passive (0 MOSFET, 0 relais).
-• Attribution finale des broches de l'ESP32-C3 SuperMini (5 bâtiments + 6 candélabres + capteur tactile GPIO 8).
-• Sélection des connecteurs JST-XH EasyEDA (B2B, B3B, B4B-XH-A) et alimentation USB-C magnétique.
-• Développement et validation complète du firmware (NTP Hiver/Été, chenillard GPIO 21, TTP223 sur GPIO 8, 5 canaux PWM, minuterie 5 min).
-• Intégration de l'écran tactile haute précision SCREEN_MODULAR sur le CYD SmartDORMOY (ESP-NOW Canal 1).
-• Finalisation du routage PCB sur EasyEDA et commande des cartes.
-• Câblage des micro-LEDs dans les Modular et validation finale de l'autonomie sur PowerBank.
+* **Définition de l'architecture 3,3V passive (0 MOSFET, 0 relais).
+* **Attribution finale des broches de l'ESP32-C3 SuperMini (5 bâtiments + 6 candélabres + capteur tactile GPIO 8).
+* **Sélection des connecteurs JST-XH EasyEDA (B2B, B3B, B4B-XH-A) et alimentation USB-C magnétique.
+* **Développement et validation complète du firmware (NTP Hiver/Été, chenillard GPIO 21, TTP223 sur GPIO 8, 5 canaux PWM, minuterie 5 min).
+* **Intégration de l'écran tactile haute précision SCREEN_MODULAR sur le CYD SmartDORMOY (ESP-NOW Canal 1).
+* **Finalisation du routage PCB sur EasyEDA et commande des cartes.
+* **Câblage des micro-LEDs dans les Modular et validation finale de l'autonomie sur PowerBank.
 
 🤖 8. Prompt de Réveil (À copier-coller dans un nouvel onglet IA)
 
-"Voici le Wiki complet (V5) de mon projet d'éclairage Modular LEGO sur ESP32-C3 SuperMini piloté par mon CYD SmartDORMOY via ESP-NOW (Canal 1). Respecte strictement le tableau de pinout (GPIO 8 pour le TTP223 sans pont soudé), la limite matérielle de 5 canaux PWM max (les autres broches en digitalWrite), le verrouillage promiscuité Canal 1 et la minuterie d'économie batterie de 5 minutes sur les forçages manuels. Je souhaite maintenant travailler sur [indiquer : le routage PCB EasyEDA / l'ajustement d'un scénario / le câblage des LEDs]."
+"Voici le Wiki complet (V5) de mon projet d'éclairage Modular LEGO sur ESP32-C3 SuperMini piloté par mon CYD SmartDORMOY via ESP-NOW (Canal 1).
+Respecte strictement le tableau de pinout (GPIO 8 pour le TTP223 sans pont soudé), la limite matérielle de 5 canaux PWM max (les autres broches en digitalWrite), le verrouillage promiscuité Canal 1 et la minuterie d'économie batterie de 5 minutes sur les forçages manuels.
+Je souhaite maintenant travailler sur [indiquer : le routage PCB EasyEDA / l'ajustement d'un scénario / le câblage des LEDs]."
