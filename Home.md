@@ -2,7 +2,7 @@ Welcome to the Eclairage_LED_Modular_LEGO wiki!
 
 # 🏙️ Éclairage Intelligent Modular LEGO — ESP32-C3 SuperMini & CYD (V5)
 
-> **Note pour l'assistant IA (Contexte de reprise) :** Ce document décrit l'architecture matérielle et logicielle finale d'un projet d'éclairage automatisé pour une rue de **5 bâtiments Modular LEGO** et **6 candélabres**. L'ensemble fonctionne en **3,3V direct** sur un **PCB passif conçu sous EasyEDA** (0 relais, 0 MOSFET, 0 résistance externe) grâce à des micro-LEDs de modélisme pré-câblées (3V) pilotées par un **ESP32-C3 SuperMini**. Le système est déclenché localement au toucher par un capteur capacitif **TTP223** (`GPIO 8`), synchronisé à l'heure française via **NTP**, et pilotable à distance depuis la centrale tactile **CYD SmartDORMOY (ESP32-2432S028R)** via **ESP-NOW (Canal 1)**.
+> **Note :** Ce document décrit l'architecture matérielle et logicielle finale d'un projet d'éclairage automatisé pour une rue de **5 bâtiments Modular LEGO** et **6 candélabres**. L'ensemble fonctionne en **3,3V direct** sur un **PCB passif conçu sous EasyEDA** (0 relais, 0 MOSFET, 0 résistance externe) grâce à des micro-LEDs de modélisme pré-câblées (3V) pilotées par un **ESP32-C3 SuperMini**. Le système est déclenché localement au toucher par un capteur capacitif **TTP223** (`GPIO 8`), synchronisé à l'heure française via **NTP**, et pilotable à distance depuis la centrale tactile **CYD SmartDORMOY (ESP32-2432S028R)** via **ESP-NOW (Canal 1)**.
 
 ---
 
@@ -131,7 +131,7 @@ bash cd ~/C3_LightModular && pio run && python3 -m esptool --chip esp32c3 merge_
 * **Finalisation du routage PCB sur EasyEDA et commande des cartes.
 * **Câblage des micro-LEDs dans les Modular et validation finale de l'autonomie sur PowerBank.
 
-🤖 8. Prompt de Réveil (À copier-coller dans un nouvel onglet IA)
+🤖 8. Réveil 
 
 "Voici le Wiki complet (V5) de mon projet d'éclairage Modular LEGO sur ESP32-C3 SuperMini piloté par mon CYD SmartDORMOY via ESP-NOW (Canal 1).
 Respecte strictement le tableau de pinout (GPIO 8 pour le TTP223 sans pont soudé), la limite matérielle de 5 canaux PWM max (les autres broches en digitalWrite), le verrouillage promiscuité Canal 1 et la minuterie d'économie batterie de 5 minutes sur les forçages manuels.
